@@ -112,3 +112,5 @@ pet-sellers/
 │   └── server-auth.ts           # SSR cookie reader
 └── types/index.ts               # TypeScript interfaces
 ```
+# pet_Adption_care-Next.js
+# pet_Adoption_care-Next.js

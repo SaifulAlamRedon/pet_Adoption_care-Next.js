@@ -1,0 +1,137 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
+import {
+  PawPrint,
+  LayoutDashboard,
+  Cat,
+  FileText,
+  CreditCard,
+  Users,
+  LogOut,
+  Plus,
+  Menu,
+  X,
+} from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { clearAuth, getUser } from '@/lib/auth';
+import type { Seller } from '@/types';
+
+const navItems = [
+  { href: '/dashboard', label: 'Overview', icon: LayoutDashboard, exact: true },
+  { href: '/dashboard/pets', label: 'My Pets', icon: Cat },
+  { href: '/dashboard/applications', label: 'Applications', icon: FileText },
+  { href: '/dashboard/payments', label: 'Payments', icon: CreditCard },
+  { href: '/sellers', label: 'All Sellers', icon: Users },
+];
+
+export default function Sidebar() {
+  const pathname = usePathname();
+  const router = useRouter();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [user, setUser] = useState<Seller | null>(null);
+
+  useEffect(() => {
+    setUser(getUser());
+  }, []);
+
+  const isActive = (href: string, exact?: boolean) =>
+    exact ? pathname === href : pathname.startsWith(href);
+
+  const handleLogout = () => {
+    clearAuth();
+    setUser(null);
+    router.push('/login');
+  };
+
+  const SidebarContent = () => (
+    <div className="flex flex-col h-full">
+      {/* Logo */}
+      <div className="flex items-center gap-2.5 px-6 py-5 border-b border-base-700">
+        <PawPrint className="text-ember w-6 h-6" />
+        <span className="font-display font-bold text-lg text-base-50">PetSellers</span>
+      </div>
+
+      {/* Nav */}
+      <nav className="flex-1 px-3 py-6 space-y-1">
+        {navItems.map(({ href, label, icon: Icon, exact }) => (
+          <Link
+            key={href}
+            href={href}
+            onClick={() => setMobileOpen(false)}
+            className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 group ${
+              isActive(href, exact)
+                ? 'bg-ember text-white shadow-ember'
+                : 'text-base-400 hover:text-base-50 hover:bg-base-700'
+            }`}
+          >
+            <Icon className={`w-4 h-4 ${isActive(href, exact) ? 'text-white' : 'text-base-500 group-hover:text-base-300'}`} />
+            {label}
+          </Link>
+        ))}
+
+        <div className="pt-4">
+          <Link
+            href="/dashboard/pets/new"
+            onClick={() => setMobileOpen(false)}
+            className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-ember border border-ember/30 hover:bg-ember/10 transition-all duration-200"
+          >
+            <Plus className="w-4 h-4" />
+            Add New Pet
+          </Link>
+        </div>
+      </nav>
+
+      {/* User + Logout */}
+      <div className="px-3 pb-6 space-y-2 border-t border-base-700 pt-4">
+        {user && (
+          <div className="px-3 py-3 rounded-xl bg-base-700/50">
+            <p className="text-base-200 text-sm font-medium truncate">{user.name}</p>
+            <p className="text-base-500 text-xs truncate">{user.email}</p>
+          </div>
+        )}
+        <button
+          onClick={handleLogout}
+          className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-base-400 hover:text-red-400 hover:bg-red-900/20 w-full transition-all duration-200"
+        >
+          <LogOut className="w-4 h-4" />
+          Sign Out
+        </button>
+      </div>
+    </div>
+  );
+
+  return (
+    <>
+      {/* Desktop sidebar */}
+      <aside className="hidden lg:flex flex-col w-64 bg-base-800 border-r border-base-700 h-screen sticky top-0">
+        <SidebarContent />
+      </aside>
+
+      {/* Mobile toggle button */}
+      <button
+        onClick={() => setMobileOpen(true)}
+        className="lg:hidden fixed top-4 left-4 z-50 p-2 bg-base-800 border border-base-700 rounded-lg text-base-300"
+      >
+        <Menu className="w-5 h-5" />
+      </button>
+
+      {/* Mobile sidebar overlay */}
+      {mobileOpen && (
+        <div className="lg:hidden fixed inset-0 z-50">
+          <div className="absolute inset-0 bg-black/60" onClick={() => setMobileOpen(false)} />
+          <aside className="absolute left-0 top-0 bottom-0 w-64 bg-base-800 border-r border-base-700 animate-slide-in">
+            <button
+              onClick={() => setMobileOpen(false)}
+              className="absolute top-4 right-4 p-1.5 text-base-400 hover:text-base-200"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <SidebarContent />
+          </aside>
+        </div>
+      )}
+    </>
+  );
+}
