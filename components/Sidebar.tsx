@@ -49,7 +49,7 @@ export default function Sidebar() {
     <div className="flex flex-col h-full">
       {/* Logo */}
       <div className="flex items-center gap-2.5 px-6 py-5 border-b border-base-200">
-        <div className="w-9 h-9 rounded-xl bg-ember-gradient flex items-center justify-center shadow-ember">
+        <div className="w-9 h-9 rounded-xl bg-emerald-700 flex items-center justify-center shadow-lg shadow-emerald-200">
           <PawPrint className="text-white w-5 h-5" />
         </div>
         <span className="font-display font-bold text-lg text-base-50">PetAdopt</span>
@@ -134,6 +134,19 @@ export default function Sidebar() {
           </aside>
         </div>
       )}
+
+      <nav className="dashboard-nav fixed bottom-3 left-3 right-3 z-40 flex items-center justify-around rounded-3xl p-2 text-white shadow-xl shadow-emerald-950/20 lg:hidden">
+        {navItems.slice(0, 4).map(({ href, label, icon: Icon, exact }) => (
+          <Link
+            key={href}
+            href={href}
+            className={`flex min-w-16 flex-col items-center gap-1 rounded-2xl px-3 py-2 text-[11px] font-semibold ${isActive(href, exact) ? 'bg-white/20' : 'text-white/70'}`}
+          >
+            <Icon className="h-4 w-4" />
+            {label === 'Adoption Requests' ? 'Apps' : label === 'Payment Records' ? 'Pay' : label === 'My Listings' ? 'Pets' : 'Home'}
+          </Link>
+        ))}
+      </nav>
     </>
   );
 }

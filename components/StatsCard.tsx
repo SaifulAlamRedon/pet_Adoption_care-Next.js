@@ -9,7 +9,7 @@ interface StatsCardProps {
 }
 
 const colorMap = {
-  ember: 'bg-ember/10 text-ember border-ember/20',
+  ember: 'bg-emerald-50 text-emerald-700 border-emerald-100',
   green: 'bg-teal-50 text-teal-600 border-teal-100',
   blue: 'bg-indigo-50 text-indigo-600 border-indigo-100',
   amber: 'bg-amber-50 text-amber-600 border-amber-100',

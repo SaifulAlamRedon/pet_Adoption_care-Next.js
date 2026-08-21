@@ -46,6 +46,20 @@ body {
   @apply bg-white/80 border border-base-200 rounded-2xl shadow-card;
 }
 
+.dashboard-shell {
+  background-color: #f4f7ee;
+  background-image: radial-gradient(#d9e3d4 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.dashboard-heading {
+  color: #254b3b;
+}
+
+.dashboard-nav {
+  background: #214b3a;
+}
+
 /* Button primary */
 .btn-primary {
   @apply bg-ember-gradient text-white font-semibold px-6 py-3 rounded-xl hover:opacity-90 active:scale-95 transition-all duration-200 shadow-ember;
