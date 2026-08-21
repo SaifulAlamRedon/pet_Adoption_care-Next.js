@@ -1,6 +1,6 @@
 'use client'; // CSR: filter/search is interactive
 
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useRef } from 'react';
 import { Search, Cat, Filter } from 'lucide-react';
 import PetCard from '@/components/PetCard';
 import { getPets, extractListData } from '@/lib/axios';
@@ -14,6 +14,8 @@ interface Props {
 export default function PetsClientView({ initialPets, initialFilters }: Props) {
   const [pets, setPets] = useState<Pet[]>(initialPets);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const requestId = useRef(0);
   const [filters, setFilters] = useState({
     species: initialFilters.species || '',
     status: initialFilters.status || '',
@@ -21,15 +23,21 @@ export default function PetsClientView({ initialPets, initialFilters }: Props) {
   });
 
   const fetchPets = useCallback(async (newFilters: typeof filters) => {
+    const currentRequestId = requestId.current + 1;
+    requestId.current = currentRequestId;
     setLoading(true);
+    setError('');
     try {
       // Axios Call #3 (CSR variant): GET /sellers/pets with client-side filters
       const res = await getPets({ species: newFilters.species || undefined, status: newFilters.status || undefined });
-      setPets(extractListData<Pet>(res.data, ['pets']));
+      if (currentRequestId === requestId.current) {
+        setPets(extractListData<Pet>(res.data, ['pets']));
+      }
     } catch (err) {
       console.error(err);
+      if (currentRequestId === requestId.current) setError('Could not refresh your pet listings.');
     } finally {
-      setLoading(false);
+      if (currentRequestId === requestId.current) setLoading(false);
     }
   }, []);
 
@@ -89,7 +97,9 @@ export default function PetsClientView({ initialPets, initialFilters }: Props) {
       </div>
 
       {/* Grid */}
-      {loading ? (
+      {error ? (
+        <div className="card p-8 text-center text-red-500">{error}</div>
+      ) : loading ? (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {Array.from({ length: 6 }).map((_, i) => (
             <div key={i} className="card h-64 animate-pulse-soft bg-base-800" />

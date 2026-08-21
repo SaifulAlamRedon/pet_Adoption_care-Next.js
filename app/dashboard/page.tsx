@@ -1,7 +1,7 @@
 // SSR: Server-Side Rendered dashboard overview
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
-import { Cat, FileText, CreditCard, Plus, ArrowRight, Clock } from 'lucide-react';
+import { Cat, FileText, CreditCard, Plus, ArrowRight, Clock, PawPrint, Sparkles } from 'lucide-react';
 import { getServerToken } from '@/lib/server-auth';
 import { getPets, getApplications, getPayments, extractListData } from '@/lib/axios';
 import { formatDisplayDate } from '@/lib/date';
@@ -44,10 +44,24 @@ export default async function DashboardPage() {
   return (
     <div className="space-y-8 animate-fade-in">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-pink-500 p-7 text-white shadow-xl shadow-indigo-200/60 sm:p-9">
+        <div className="relative z-10 max-w-2xl">
+          <div className="mb-3 flex items-center gap-2 text-sm font-medium text-indigo-100">
+            <Sparkles className="h-4 w-4" />
+            Seller workspace
+          </div>
+          <h1 className="font-display text-3xl font-bold sm:text-4xl">Make every pet story count.</h1>
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-indigo-100 sm:text-base">
+            Keep your listings fresh, review applications quickly, and stay on top of adoption activity.
+          </p>
+        </div>
+        <PawPrint className="absolute -right-4 -bottom-8 h-44 w-44 rotate-12 text-white/10" />
+      </div>
+
+      <div className="flex items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl font-bold text-base-50">Dashboard</h1>
-          <p className="text-base-400 mt-1">Your pet listings at a glance</p>
+          <h2 className="font-display text-2xl font-bold text-base-50">Overview</h2>
+          <p className="text-base-400 mt-1">A quick look at your adoption business</p>
         </div>
         <Link href="/dashboard/pets/new" className="btn-primary flex items-center gap-2 text-sm py-2.5 px-5">
           <Plus className="w-4 h-4" />
@@ -91,7 +105,7 @@ export default async function DashboardPage() {
                 <Link
                   key={pet.id}
                   href={`/dashboard/pets/${pet.id}`}
-                  className="flex items-center justify-between p-3 rounded-xl hover:bg-base-700 transition-colors group"
+                  className="flex items-center justify-between p-3 rounded-xl hover:bg-indigo-50 transition-colors group"
                 >
                   <div>
                     <p className="text-base-100 font-medium text-sm">{pet.name}</p>
@@ -125,7 +139,7 @@ export default async function DashboardPage() {
           ) : (
             <div className="space-y-3">
               {recentApps.map((app) => (
-                <div key={app.id} className="flex items-center justify-between p-3 rounded-xl hover:bg-base-700 transition-colors">
+                <div key={app.id} className="flex items-center justify-between p-3 rounded-xl hover:bg-indigo-50 transition-colors">
                   <div>
                     <p className="text-base-100 font-medium text-sm">{app.applicantName}</p>
                     <p className="text-base-500 text-xs flex items-center gap-1">
