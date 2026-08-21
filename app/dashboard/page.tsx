@@ -45,11 +45,11 @@ export default async function DashboardPage() {
     <div className="space-y-8 animate-fade-in">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">Seller dashboard</p>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#7183a5]">Seller dashboard</p>
           <h1 className="dashboard-heading font-display text-4xl font-bold">Welcome back</h1>
           <p className="mt-1 max-w-xl text-sm text-base-300">Manage your pets, applications, and payments from one place.</p>
         </div>
-        <Link href="/dashboard/pets/new" className="hidden items-center gap-2 rounded-xl bg-amber-500 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-amber-200 transition hover:bg-amber-600 sm:flex">
+        <Link href="/dashboard/pets/new" className="hidden items-center gap-2 rounded-xl bg-[#4c5c7b] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-slate-200 transition hover:bg-[#34415d] sm:flex">
           <Plus className="w-4 h-4" />
           Add Pet
         </Link>

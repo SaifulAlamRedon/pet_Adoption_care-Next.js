@@ -49,7 +49,7 @@ export default function Sidebar() {
     <div className="flex flex-col h-full">
       {/* Logo */}
       <div className="flex items-center gap-2.5 px-6 py-5 border-b border-base-200">
-        <div className="w-9 h-9 rounded-xl bg-emerald-700 flex items-center justify-center shadow-lg shadow-emerald-200">
+        <div className="w-9 h-9 rounded-xl bg-[#4c5c7b] flex items-center justify-center shadow-lg shadow-slate-200">
           <PawPrint className="text-white w-5 h-5" />
         </div>
         <span className="font-display font-bold text-lg text-base-50">PetAdopt</span>
