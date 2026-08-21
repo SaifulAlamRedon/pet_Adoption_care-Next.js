@@ -116,16 +116,16 @@ export default function RegisterPage() {
   ] as const;
 
   const getInputClassName = (fieldName: keyof RegisterSellerFormData) =>
-    `w-full py-2.5 rounded-lg border bg-gray-800 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-500 ${
+    `w-full py-2.5 rounded-xl border bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
       fieldErrors[fieldName] ? 'border-red-500' : 'border-gray-700'
     }`;
 
   return (
-    <div className="min-h-screen bg-gray-950 flex items-center justify-center p-6">
+    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-pink-50 flex items-center justify-center p-6">
 
       {/* Glow */}
       <div className="fixed inset-0 pointer-events-none">
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-orange-500/10 rounded-full blur-3xl" />
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-indigo-500/10 rounded-full blur-3xl" />
       </div>
 
       <div className="relative w-full max-w-md">
@@ -133,21 +133,21 @@ export default function RegisterPage() {
         {/* Header */}
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center gap-2">
-            <PawPrint className="text-orange-500 w-8 h-8" />
-            <span className="font-bold text-2xl text-white">
-              PetSellers
+            <PawPrint className="text-indigo-600 w-8 h-8" />
+            <span className="font-bold text-2xl text-gray-900">
+              PetAdopt
             </span>
           </Link>
 
-          <p className="text-gray-400 mt-2 text-sm">
+          <p className="text-gray-500 mt-2 text-sm">
             Create your seller account
           </p>
         </div>
 
         {/* Card */}
-        <div className="bg-gray-900 border border-gray-800 rounded-xl p-8">
+        <div className="bg-white/85 border border-indigo-100 rounded-2xl p-8 shadow-xl shadow-indigo-100/60">
 
-          <h1 className="text-2xl font-bold text-white mb-6">
+          <h1 className="text-2xl font-bold text-gray-900 mb-6">
             Get started
           </h1>
 
@@ -162,7 +162,7 @@ export default function RegisterPage() {
             {/* Dynamic fields */}
             {fields.map(({ name, label, type, placeholder, icon: Icon }) => (
               <div key={name}>
-                <label className="block text-sm font-medium text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-gray-700 mb-2">
                   {label}
                 </label>
 
@@ -189,7 +189,7 @@ export default function RegisterPage() {
 
             {/* Password */}
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-gray-700 mb-2">
                 Password
               </label>
 
@@ -256,7 +256,7 @@ export default function RegisterPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white py-2.5 rounded-lg font-medium disabled:opacity-60"
+              className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-600 to-pink-500 hover:opacity-90 text-white py-2.5 rounded-xl font-medium shadow-lg shadow-indigo-200 disabled:opacity-60"
             >
               {loading ? (
                 <>
@@ -269,11 +269,11 @@ export default function RegisterPage() {
             </button>
           </form>
 
-          <p className="text-gray-400 text-sm text-center mt-6">
+          <p className="text-gray-500 text-sm text-center mt-6">
             Already have an account?{' '}
             <Link
               href="/login"
-              className="text-orange-500 hover:text-orange-400 font-medium"
+              className="text-indigo-600 hover:text-pink-500 font-medium"
             >
               Sign in
             </Link>

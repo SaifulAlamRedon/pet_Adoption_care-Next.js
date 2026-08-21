@@ -1,12 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --font-playfair: 'Playfair Display', Georgia, serif;
-  --font-dm-sans: 'DM Sans', system-ui, sans-serif;
+  --font-playfair: Georgia, 'Times New Roman', serif;
+  --font-dm-sans: 'Trebuchet MS', 'Segoe UI', sans-serif;
 }
 
 * {
@@ -20,32 +18,32 @@ html {
 }
 
 body {
-  background-color: #0f0d0b;
-  color: #f5efe8;
+  background: linear-gradient(135deg, #f0f4ff 0%, #faf5ff 52%, #f0fdf4 100%);
+  color: #1f2937;
   font-family: var(--font-dm-sans);
   min-height: 100vh;
 }
 
 /* Scrollbar */
 ::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #1a1714; }
-::-webkit-scrollbar-thumb { background: #3d342d; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #e8714a; }
+::-webkit-scrollbar-track { background: #eef1ff; }
+::-webkit-scrollbar-thumb { background: #c7c9e8; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #4f46e5; }
 
 /* Focus ring */
 *:focus-visible {
-  outline: 2px solid #e8714a;
+  outline: 2px solid #4f46e5;
   outline-offset: 2px;
 }
 
 /* Input base */
 .input-base {
-  @apply w-full bg-base-800 border border-base-700 rounded-lg px-4 py-3 text-base-50 placeholder-base-400 focus:border-ember focus:ring-1 focus:ring-ember transition-all duration-200;
+  @apply w-full bg-white border border-base-200 rounded-xl px-4 py-3 text-base-900 placeholder-base-400 focus:border-ember focus:ring-1 focus:ring-ember transition-all duration-200;
 }
 
 /* Card base */
 .card {
-  @apply bg-base-800 border border-base-700 rounded-2xl shadow-card;
+  @apply bg-white/80 border border-base-200 rounded-2xl shadow-card;
 }
 
 /* Button primary */
@@ -55,7 +53,7 @@ body {
 
 /* Button secondary */
 .btn-secondary {
-  @apply bg-base-700 text-base-50 font-medium px-6 py-3 rounded-xl border border-base-600 hover:bg-base-600 active:scale-95 transition-all duration-200;
+  @apply bg-white text-base-700 font-medium px-6 py-3 rounded-xl border border-base-200 hover:bg-base-50 active:scale-95 transition-all duration-200;
 }
 
 /* Badge */
@@ -69,7 +67,7 @@ body {
 
 @layer utilities {
   .text-gradient {
-    background: linear-gradient(135deg, #e8714a, #f4a853);
+    background: linear-gradient(135deg, #4f46e5, #e5448a);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;

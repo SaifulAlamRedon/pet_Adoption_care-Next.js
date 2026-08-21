@@ -48,9 +48,11 @@ export default function Sidebar() {
   const SidebarContent = () => (
     <div className="flex flex-col h-full">
       {/* Logo */}
-      <div className="flex items-center gap-2.5 px-6 py-5 border-b border-base-700">
-        <PawPrint className="text-ember w-6 h-6" />
-        <span className="font-display font-bold text-lg text-base-50">PetSellers</span>
+      <div className="flex items-center gap-2.5 px-6 py-5 border-b border-base-200">
+        <div className="w-9 h-9 rounded-xl bg-ember-gradient flex items-center justify-center shadow-ember">
+          <PawPrint className="text-white w-5 h-5" />
+        </div>
+        <span className="font-display font-bold text-lg text-base-50">PetAdopt</span>
       </div>
 
       {/* Nav */}
@@ -84,9 +86,9 @@ export default function Sidebar() {
       </nav>
 
       {/* User + Logout */}
-      <div className="px-3 pb-6 space-y-2 border-t border-base-700 pt-4">
+      <div className="px-3 pb-6 space-y-2 border-t border-base-200 pt-4">
         {user && (
-          <div className="px-3 py-3 rounded-xl bg-base-700/50">
+          <div className="px-3 py-3 rounded-xl bg-indigo-50">
             <p className="text-base-200 text-sm font-medium truncate">{user.name}</p>
             <p className="text-base-500 text-xs truncate">{user.email}</p>
           </div>
@@ -105,7 +107,7 @@ export default function Sidebar() {
   return (
     <>
       {/* Desktop sidebar */}
-      <aside className="hidden lg:flex flex-col w-64 bg-base-800 border-r border-base-700 h-screen sticky top-0">
+      <aside className="hidden lg:flex flex-col w-64 bg-white/85 border-r border-base-200 h-screen sticky top-0">
         <SidebarContent />
       </aside>
 

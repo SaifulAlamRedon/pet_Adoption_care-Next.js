@@ -58,13 +58,13 @@ export default function PetCard({ pet, onUpdate }: PetCardProps) {
   };
 
   return (
-    <div className="card overflow-hidden group hover:border-base-600 hover:shadow-glow transition-all duration-300">
+    <div className="card overflow-hidden group hover:-translate-y-1 hover:shadow-glow transition-all duration-300">
       {/* Top status strip */}
       <div
         className={`h-2 w-full ${
           pet.status === 'available'
             ? 'bg-gradient-to-r from-green-600 to-emerald-500'
-            : 'bg-gradient-to-r from-base-600 to-base-500'
+            : 'bg-gradient-to-r from-base-300 to-base-400'
         }`}
       />
 
@@ -116,7 +116,7 @@ export default function PetCard({ pet, onUpdate }: PetCardProps) {
           {/* Edit */}
           <Link
             href={`/dashboard/pets/${pet.id}`}
-            className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg border border-base-600 hover:bg-base-700 text-base-300 text-xs font-medium transition-colors"
+            className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg border border-base-200 hover:bg-base-700 text-base-300 text-xs font-medium transition-colors"
           >
             <Edit className="w-3.5 h-3.5" />
             Edit
@@ -127,7 +127,7 @@ export default function PetCard({ pet, onUpdate }: PetCardProps) {
             onClick={handleStatusToggle}
             disabled={loading}
             title="Toggle adoption status"
-            className="p-2 rounded-lg border border-base-600 hover:bg-base-700 text-base-300 transition-colors disabled:opacity-50"
+            className="p-2 rounded-lg border border-base-200 hover:bg-base-700 text-base-300 transition-colors disabled:opacity-50"
           >
             {pet.status === 'available' ? (
               <ToggleRight className="w-4 h-4 text-green-500" />

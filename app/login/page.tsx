@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { PawPrint, Eye, EyeOff, Loader2, Mail, Lock } from 'lucide-react';
 import { loginSeller } from '@/lib/axios';
-import { setAuth } from '@/lib/auth';
+import { clearAuth, setAuth } from '@/lib/auth';
 import {
   loginSellerSchema,
   type LoginSellerFormData,
@@ -57,6 +57,8 @@ export default function LoginPage() {
     setFieldErrors({});
 
     try {
+      clearAuth();
+
       const res = await loginSeller({
         email: result.data.email,
         password: result.data.password,
@@ -76,41 +78,52 @@ export default function LoginPage() {
 
       router.push('/dashboard');
     } catch (err: any) {
-      setError(
-        err.response?.data?.message ||
-          err.response?.data?.error ||
-          'Invalid email or password.'
-      );
+      const message = err.response?.data?.message;
+      const networkCode = err.code as string | undefined;
+
+      if (networkCode === 'ERR_NETWORK' || !err.response) {
+        setError('Cannot reach the backend server at http://localhost:3002. Please start the backend and try again.');
+      } else if (Array.isArray(message)) {
+        setError(message.join(', '));
+      } else if (typeof message === 'string' && message.trim()) {
+        setError(message);
+      } else if (typeof err.response?.data?.error === 'string' && err.response.data.error.trim()) {
+        setError(err.response.data.error);
+      } else if (err.response?.status === 401) {
+        setError('Email or password did not match this backend account. If this is a fresh local backend, register the account again.');
+      } else {
+        setError('Login failed. Please try again.');
+      }
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-gray-950 flex items-center justify-center p-6">
+    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-pink-50 flex items-center justify-center p-6">
       {/* Background glow */}
       <div className="fixed inset-0 pointer-events-none">
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-orange-500/10 rounded-full blur-3xl" />
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-indigo-500/10 rounded-full blur-3xl" />
       </div>
 
       <div className="relative w-full max-w-md">
         {/* Logo */}
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center gap-2">
-            <PawPrint className="text-orange-500 w-8 h-8" />
-            <span className="font-bold text-2xl text-white">
-              PetSellers
+            <PawPrint className="text-indigo-600 w-8 h-8" />
+            <span className="font-bold text-2xl text-gray-900">
+              PetAdopt
             </span>
           </Link>
 
-          <p className="text-gray-400 mt-2 text-sm">
+          <p className="text-gray-500 mt-2 text-sm">
             Sign in to your account
           </p>
         </div>
 
         {/* Card */}
-        <div className="bg-gray-900 border border-gray-800 rounded-xl p-8 shadow-lg">
-          <h1 className="text-2xl font-bold text-white mb-6">
+        <div className="bg-white/85 border border-indigo-100 rounded-2xl p-8 shadow-xl shadow-indigo-100/60">
+          <h1 className="text-2xl font-bold text-gray-900 mb-6">
             Welcome back
           </h1>
 
@@ -123,7 +136,7 @@ export default function LoginPage() {
           <form onSubmit={handleSubmit} noValidate className="space-y-5">
             {/* EMAIL */}
             <div>
-              <label className="text-gray-300 text-sm font-medium block mb-2">
+              <label className="text-gray-700 text-sm font-medium block mb-2">
                 Email address
               </label>
 
@@ -138,7 +151,7 @@ export default function LoginPage() {
                   placeholder="you@example.com"
                   required
                   aria-invalid={!!fieldErrors.email}
-                  className={`w-full pl-10 pr-4 py-2.5 rounded-lg border bg-gray-800 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-500 ${
+                  className={`w-full pl-10 pr-4 py-2.5 rounded-xl border bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
                     fieldErrors.email ? 'border-red-500' : 'border-gray-700'
                   }`}
                 />
@@ -151,7 +164,7 @@ export default function LoginPage() {
 
             {/* PASSWORD */}
             <div>
-              <label className="text-gray-300 text-sm font-medium block mb-2">
+              <label className="text-gray-700 text-sm font-medium block mb-2">
                 Password
               </label>
 
@@ -166,7 +179,7 @@ export default function LoginPage() {
                   placeholder="Password"
                   required
                   aria-invalid={!!fieldErrors.password}
-                  className={`w-full pl-10 pr-10 py-2.5 rounded-lg border bg-gray-800 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-500 ${
+                  className={`w-full pl-10 pr-10 py-2.5 rounded-xl border bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
                     fieldErrors.password ? 'border-red-500' : 'border-gray-700'
                   }`}
                 />
@@ -193,7 +206,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white py-2.5 rounded-lg font-medium disabled:opacity-60"
+              className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-600 to-pink-500 hover:opacity-90 text-white py-2.5 rounded-xl font-medium shadow-lg shadow-indigo-200 disabled:opacity-60"
             >
               {loading ? (
                 <>
@@ -206,11 +219,11 @@ export default function LoginPage() {
             </button>
           </form>
 
-          <p className="text-gray-400 text-sm text-center mt-6">
+          <p className="text-gray-500 text-sm text-center mt-6">
             Don&apos;t have an account?{' '}
             <Link
               href="/register"
-              className="text-orange-500 hover:text-orange-400 font-medium"
+              className="text-indigo-600 hover:text-pink-500 font-medium"
             >
               Create one
             </Link>
