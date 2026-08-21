@@ -19,11 +19,11 @@ import { clearAuth, getUser } from '@/lib/auth';
 import type { Seller } from '@/types';
 
 const navItems = [
-  { href: '/dashboard', label: 'Overview', icon: LayoutDashboard, exact: true },
-  { href: '/dashboard/pets', label: 'My Pets', icon: Cat },
-  { href: '/dashboard/applications', label: 'Applications', icon: FileText },
-  { href: '/dashboard/payments', label: 'Payments', icon: CreditCard },
-  { href: '/sellers', label: 'All Sellers', icon: Users },
+  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, exact: true },
+  { href: '/dashboard/pets', label: 'My Listings', icon: Cat },
+  { href: '/dashboard/applications', label: 'Adoption Requests', icon: FileText },
+  { href: '/dashboard/payments', label: 'Payment Records', icon: CreditCard },
+  { href: '/sellers', label: 'Seller Directory', icon: Users },
 ];
 
 export default function Sidebar() {
@@ -80,7 +80,7 @@ export default function Sidebar() {
             className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-ember border border-ember/30 hover:bg-ember/10 transition-all duration-200"
           >
             <Plus className="w-4 h-4" />
-            Add New Pet
+            Add Pet Listing
           </Link>
         </div>
       </nav>
