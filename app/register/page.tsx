@@ -3,8 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import {
-  PawPrint,
+import {PawPrint,
   Eye,
   EyeOff,
   Loader2,
@@ -98,9 +97,13 @@ export default function RegisterPage() {
       }
     } catch (err: any) {
       const msg = err.response?.data?.message;
-      setError(
-        Array.isArray(msg) ? msg.join(', ') : msg || 'Registration failed.'
-      );
+      if (err.code === 'ERR_NETWORK' || !err.response) {
+        setError('Cannot reach the backend server. Please try again in a moment.');
+      } else {
+        setError(
+          Array.isArray(msg) ? msg.join(', ') : msg || 'Registration failed.'
+        );
+      }
     } finally {
       setLoading(false);
     }

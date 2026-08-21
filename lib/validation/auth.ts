@@ -5,19 +5,28 @@ export const loginSellerSchema = z.object({
     .string()
     .trim()
     .min(1, 'Email is required.')
-    .email('Enter a valid email address.'),
+    .email('Enter a valid email address.')
+    .transform((value) => value.toLowerCase()),
   password: z.string().min(1, 'Password is required.'),
 });
 
 export const registerSellerSchema = z
   .object({
-    name: z.string().trim().min(1, 'Name is required.'),
+    name: z
+      .string()
+      .trim()
+      .min(1, 'Name is required.')
+      .regex(/^[A-Za-z ]+$/, 'Name must contain letters and spaces only.'),
     email: z
       .string()
       .trim()
       .min(1, 'Email is required.')
-      .email('Enter a valid email address.'),
-    phone: z.string().trim().min(1, 'Phone number is required.'),
+      .email('Enter a valid email address.')
+      .transform((value) => value.toLowerCase()),
+    phone: z
+      .string()
+      .trim()
+      .regex(/^01\d{9}$/, 'Phone number must be 11 digits and start with 01.'),
     password: z.string().min(8, 'Password must be at least 8 characters.'),
     confirmPassword: z.string().min(1, 'Please confirm your password.'),
   })
