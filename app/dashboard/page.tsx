@@ -18,6 +18,7 @@ export default async function DashboardPage() {
   let pets: Pet[] = [];
   let applications: Application[] = [];
   let payments: Payment[] = [];
+  let hasFetchError = false;
 
   try {
     const [petsRes, appsRes, paymentsRes] = await Promise.allSettled([
@@ -25,11 +26,11 @@ export default async function DashboardPage() {
       getApplications({ limit: 100 }, token),
       getPayments({ limit: 100 }, token),
     ]);
-    if (petsRes.status === 'fulfilled') pets = extractListData<Pet>(petsRes.value.data, ['pets']);
-    if (appsRes.status === 'fulfilled') applications = extractListData<Application>(appsRes.value.data, ['applications']);
-    if (paymentsRes.status === 'fulfilled') payments = extractListData<Payment>(paymentsRes.value.data, ['payments']);
+    if (petsRes.status === 'fulfilled') pets = extractListData<Pet>(petsRes.value.data, ['pets']); else hasFetchError = true;
+    if (appsRes.status === 'fulfilled') applications = extractListData<Application>(appsRes.value.data, ['applications']); else hasFetchError = true;
+    if (paymentsRes.status === 'fulfilled') payments = extractListData<Payment>(paymentsRes.value.data, ['payments']); else hasFetchError = true;
   } catch {
-    // fail gracefully
+    hasFetchError = true;
   }
 
   const availablePets = pets.filter((p) => p.status === 'available').length;
@@ -43,13 +44,14 @@ export default async function DashboardPage() {
 
   return (
     <div className="space-y-8 animate-fade-in">
+      {hasFetchError && <div role="alert" className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">Some dashboard data could not be loaded. Refresh the page to try again.</div>}
       <div className="flex items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#7183a5]">Seller dashboard</p>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand">Seller dashboard</p>
           <h1 className="dashboard-heading font-display text-4xl font-bold">Welcome back</h1>
           <p className="mt-1 max-w-xl text-sm text-base-300">Manage your pets, applications, and payments from one place.</p>
         </div>
-        <Link href="/dashboard/pets/new" className="hidden items-center gap-2 rounded-xl bg-[#4c5c7b] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-slate-200 transition hover:bg-[#34415d] sm:flex">
+        <Link href="/dashboard/pets/new" className="btn-primary hidden items-center gap-2 px-5 py-3 text-sm sm:flex">
           <Plus className="w-4 h-4" />
           Add Pet
         </Link>
@@ -57,7 +59,7 @@ export default async function DashboardPage() {
 
       {/* Stats — SSR rendered */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatsCard label="Total Pets" value={pets.length} icon={Cat} color="ember" />
+        <StatsCard label="Total Pets" value={pets.length} icon={Cat} color="brand" />
         <StatsCard label="Available" value={availablePets} icon={Cat} color="green" trend="Active" />
         <StatsCard label="Pending Apps" value={pendingApps} icon={FileText} color="amber" />
         <StatsCard
@@ -94,7 +96,7 @@ export default async function DashboardPage() {
         <div className="card p-6">
           <div className="flex items-center justify-between mb-5">
             <h2 className="font-display font-semibold text-base-50">Recent Pets</h2>
-            <Link href="/dashboard/pets" className="text-ember text-sm flex items-center gap-1 hover:gap-2 transition-all">
+            <Link href="/dashboard/pets" className="text-brand text-sm flex items-center gap-1 hover:gap-2 transition-all">
               View all <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -102,7 +104,7 @@ export default async function DashboardPage() {
             <div className="text-center py-8">
               <Cat className="w-10 h-10 text-base-600 mx-auto mb-3" />
               <p className="text-base-500 text-sm">No pets listed yet</p>
-              <Link href="/dashboard/pets/new" className="text-ember text-sm mt-2 inline-block">
+              <Link href="/dashboard/pets/new" className="text-brand text-sm mt-2 inline-block">
                 Add your first pet
               </Link>
             </div>
@@ -134,7 +136,7 @@ export default async function DashboardPage() {
         <div className="card p-6">
           <div className="flex items-center justify-between mb-5">
             <h2 className="font-display font-semibold text-base-50">Recent Applications</h2>
-            <Link href="/dashboard/applications" className="text-ember text-sm flex items-center gap-1 hover:gap-2 transition-all">
+            <Link href="/dashboard/applications" className="text-brand text-sm flex items-center gap-1 hover:gap-2 transition-all">
               View all <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>

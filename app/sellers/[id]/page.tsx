@@ -43,18 +43,18 @@ export default async function SellerDetailPage({ params }: Props) {
         {/* Seller profile */}
         <div className="card p-8">
           <div className="flex items-start gap-6">
-            <div className="w-20 h-20 rounded-2xl bg-ember/15 border border-ember/20 flex items-center justify-center text-ember font-display font-bold text-3xl flex-shrink-0">
+            <div className="w-20 h-20 rounded-2xl bg-brand/10 border border-brand/20 flex items-center justify-center text-brand font-display font-bold text-3xl flex-shrink-0">
               {seller.name.charAt(0).toUpperCase()}
             </div>
             <div className="flex-1">
               <h1 className="font-display text-3xl font-bold text-base-50 mb-1">{seller.name}</h1>
               <p className="text-base-400 text-sm mb-4">Seller ID: #{seller.id}</p>
               <div className="flex flex-wrap gap-4">
-                <a href={`mailto:${seller.email}`} className="flex items-center gap-2 text-base-300 text-sm hover:text-ember transition-colors">
+                <a href={`mailto:${seller.email}`} className="flex items-center gap-2 text-base-300 text-sm hover:text-brand transition-colors">
                   <Mail className="w-4 h-4 text-base-500" />
                   {seller.email}
                 </a>
-                <a href={`tel:${seller.phone}`} className="flex items-center gap-2 text-base-300 text-sm hover:text-ember transition-colors">
+                <a href={`tel:${seller.phone}`} className="flex items-center gap-2 text-base-300 text-sm hover:text-brand transition-colors">
                   <Phone className="w-4 h-4 text-base-500" />
                   {seller.phone}
                 </a>
@@ -97,7 +97,7 @@ export default async function SellerDetailPage({ params }: Props) {
                     <span className={pet.status === 'available' ? 'badge-available' : 'badge-adopted'}>
                       {pet.status}
                     </span>
-                    <span className="text-ember font-semibold text-sm flex items-center gap-1">
+                    <span className="text-brand font-semibold text-sm flex items-center gap-1">
                       <DollarSign className="w-3.5 h-3.5" />
                       {Number(pet.adoptionFee).toFixed(0)}
                     </span>

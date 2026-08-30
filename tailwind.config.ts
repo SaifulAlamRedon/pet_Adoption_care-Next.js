@@ -10,22 +10,22 @@ const config: Config = {
     extend: {
       colors: {
         base: {
-          DEFAULT: '#f8fafd',
-          50: '#34415d',
-          100: '#4c5c7b',
-          200: '#dce3ee',
-          300: '#7183a5',
-          400: '#8998b3',
-          500: '#a8b4c8',
-          600: '#c7d0e0',
-          700: '#edf1f7',
-          800: '#f4f7fb',
-          900: '#f8fafd',
+          DEFAULT: '#f8fafc',
+          50: '#0f172a',
+          100: '#1e293b',
+          200: '#334155',
+          300: '#475569',
+          400: '#64748b',
+          500: '#94a3b8',
+          600: '#cbd5e1',
+          700: '#e2e8f0',
+          800: '#f1f5f9',
+          900: '#f8fafc',
         },
-        ember: {
-          DEFAULT: '#7183a5',
-          light: '#8fa0bd',
-          dark: '#4c5c7b',
+        brand: {
+          DEFAULT: '#4f46e5',
+          light: '#818cf8',
+          dark: '#4338ca',
         },
       },
       fontFamily: {
@@ -33,8 +33,8 @@ const config: Config = {
         sans: ['var(--font-dm-sans)', 'system-ui', 'sans-serif'],
       },
       backgroundImage: {
-        'warm-gradient': 'linear-gradient(135deg, #f8fafd 0%, #edf1f7 100%)',
-        'ember-gradient': 'linear-gradient(135deg, #4c5c7b 0%, #7183a5 100%)',
+        'warm-gradient': 'linear-gradient(135deg, #f5f7ff 0%, #faf5ff 100%)',
+        'brand-gradient': 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)',
       },
       animation: {
         'fade-up': 'fadeUp 0.5s ease-out forwards',
@@ -61,9 +61,9 @@ const config: Config = {
         },
       },
       boxShadow: {
-        'ember': '0 8px 22px rgba(76, 92, 123, 0.18)',
-        'card': '0 8px 24px rgba(76, 92, 123, 0.08)',
-        'glow': '0 12px 32px rgba(113, 131, 165, 0.16)',
+        'brand': '0 8px 22px rgba(79, 70, 229, 0.20)',
+        'card': '0 8px 24px rgba(15, 23, 42, 0.08)',
+        'glow': '0 12px 32px rgba(79, 70, 229, 0.16)',
       },
     },
   },

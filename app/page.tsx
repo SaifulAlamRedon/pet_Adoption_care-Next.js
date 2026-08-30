@@ -1,5 +1,5 @@
 'use client';
- 
+
 import Link from "next/link";
 
 import {
@@ -143,7 +143,7 @@ export default function HomePage() {
         <div className="hidden md:flex gap-8 text-sm font-medium text-gray-600">
 <a href="/pets" className="hover:text-indigo-600 transition">Find Pets</a>
 <a href="/vet-dashboard" className="hover:text-indigo-600 transition">Veterinarians</a>
-<a href="#" className="hover:text-indigo-600 transition">Care Resources</a>
+<a href="#features" className="hover:text-indigo-600 transition">Care Resources</a>
 </div>
  
         <div className="flex gap-3">
@@ -220,7 +220,7 @@ export default function HomePage() {
 </section>
  
       {/* FEATURES ROW */}
-<section className="px-6 pb-16">
+<section id="features" className="px-6 pb-16">
 <div className="max-w-5xl mx-auto grid md:grid-cols-3 gap-6">
 
           {features.map((f, i) => (

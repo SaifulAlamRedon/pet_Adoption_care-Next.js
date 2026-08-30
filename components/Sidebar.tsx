@@ -49,7 +49,7 @@ export default function Sidebar() {
     <div className="flex flex-col h-full">
       {/* Logo */}
       <div className="flex items-center gap-2.5 px-6 py-5 border-b border-base-200">
-        <div className="w-9 h-9 rounded-xl bg-[#4c5c7b] flex items-center justify-center shadow-lg shadow-slate-200">
+        <div className="w-9 h-9 rounded-xl bg-brand flex items-center justify-center shadow-lg shadow-indigo-200">
           <PawPrint className="text-white w-5 h-5" />
         </div>
         <span className="font-display font-bold text-lg text-base-50">PetAdopt</span>
@@ -64,11 +64,11 @@ export default function Sidebar() {
             onClick={() => setMobileOpen(false)}
             className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 group ${
               isActive(href, exact)
-                ? 'bg-ember text-white shadow-ember'
-                : 'text-base-400 hover:text-base-50 hover:bg-base-700'
+                ? 'bg-brand text-white shadow-brand'
+                : 'text-base-400 hover:text-base-50 hover:bg-base-800'
             }`}
           >
-            <Icon className={`w-4 h-4 ${isActive(href, exact) ? 'text-white' : 'text-base-500 group-hover:text-base-300'}`} />
+            <Icon className={`w-4 h-4 ${isActive(href, exact) ? 'text-white' : 'text-base-500 group-hover:text-brand'}`} />
             {label}
           </Link>
         ))}
@@ -77,7 +77,7 @@ export default function Sidebar() {
           <Link
             href="/dashboard/pets/new"
             onClick={() => setMobileOpen(false)}
-            className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-ember border border-ember/30 hover:bg-ember/10 transition-all duration-200"
+            className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-brand border border-brand/30 hover:bg-brand/10 transition-all duration-200"
           >
             <Plus className="w-4 h-4" />
             Add Pet Listing
@@ -88,14 +88,14 @@ export default function Sidebar() {
       {/* User + Logout */}
       <div className="px-3 pb-6 space-y-2 border-t border-base-200 pt-4">
         {user && (
-          <div className="px-3 py-3 rounded-xl bg-indigo-50">
+          <div className="px-3 py-3 rounded-xl bg-brand/5">
             <p className="text-base-200 text-sm font-medium truncate">{user.name}</p>
             <p className="text-base-500 text-xs truncate">{user.email}</p>
           </div>
         )}
         <button
           onClick={handleLogout}
-          className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-base-400 hover:text-red-400 hover:bg-red-900/20 w-full transition-all duration-200"
+          className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-base-400 hover:text-red-700 hover:bg-red-50 w-full transition-all duration-200"
         >
           <LogOut className="w-4 h-4" />
           Sign Out
@@ -114,7 +114,7 @@ export default function Sidebar() {
       {/* Mobile toggle button */}
       <button
         onClick={() => setMobileOpen(true)}
-        className="lg:hidden fixed top-4 left-4 z-50 p-2 bg-base-800 border border-base-700 rounded-lg text-base-300"
+        className="lg:hidden fixed top-4 left-4 z-50 p-2 bg-white border border-base-700 rounded-lg text-base-200 shadow-sm"
       >
         <Menu className="w-5 h-5" />
       </button>
@@ -123,10 +123,10 @@ export default function Sidebar() {
       {mobileOpen && (
         <div className="lg:hidden fixed inset-0 z-50">
           <div className="absolute inset-0 bg-black/60" onClick={() => setMobileOpen(false)} />
-          <aside className="absolute left-0 top-0 bottom-0 w-64 bg-base-800 border-r border-base-700 animate-slide-in">
+          <aside className="absolute left-0 top-0 bottom-0 w-64 bg-white border-r border-base-200 animate-slide-in">
             <button
               onClick={() => setMobileOpen(false)}
-              className="absolute top-4 right-4 p-1.5 text-base-400 hover:text-base-200"
+              className="absolute top-4 right-4 p-1.5 text-base-500 hover:text-base-50 hover:bg-base-800 rounded-lg"
             >
               <X className="w-5 h-5" />
             </button>

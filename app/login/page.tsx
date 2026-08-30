@@ -128,7 +128,7 @@ export default function LoginPage() {
           </h1>
 
           {error && (
-            <div className="bg-red-900/30 border border-red-800 text-red-400 text-sm rounded-lg px-4 py-3 mb-5">
+            <div className="bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg px-4 py-3 mb-5">
               {error}
             </div>
           )}

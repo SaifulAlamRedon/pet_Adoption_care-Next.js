@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { ChevronLeft, Loader2, Save, ToggleLeft, ToggleRight, Trash2 } from 'lucide-react';
+import { AlertTriangle, ChevronLeft, Loader2, Save, ToggleLeft, ToggleRight, Trash2, X } from 'lucide-react';
 import { updatePet, updatePetStatus, deletePet } from '@/lib/axios';
 import type { Pet } from '@/types';
 
@@ -24,6 +24,7 @@ export default function PetEditForm({ pet }: Props) {
   const [saving, setSaving] = useState(false);
   const [toggling, setToggling] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
   const [success, setSuccess] = useState('');
   const [error, setError] = useState('');
 
@@ -71,7 +72,6 @@ export default function PetEditForm({ pet }: Props) {
   };
 
   const handleDelete = async () => {
-    if (!confirm(`Permanently delete "${pet.name}"? This cannot be undone.`)) return;
     setDeleting(true);
     try {
       // Axios Call #8: DELETE /sellers/pets/:id
@@ -80,6 +80,7 @@ export default function PetEditForm({ pet }: Props) {
     } catch {
       setError('Failed to delete pet.');
       setDeleting(false);
+      setConfirmingDelete(false);
     }
   };
 
@@ -124,7 +125,7 @@ export default function PetEditForm({ pet }: Props) {
           </div>
         )}
         {error && (
-          <div className="bg-red-900/30 border border-red-800 text-red-400 text-sm rounded-lg px-4 py-3 mb-5">
+          <div className="bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg px-4 py-3 mb-5">
             {error}
           </div>
         )}
@@ -171,9 +172,9 @@ export default function PetEditForm({ pet }: Props) {
           <div className="flex items-center gap-3 pt-2">
             <button
               type="button"
-              onClick={handleDelete}
+              onClick={() => setConfirmingDelete(true)}
               disabled={deleting}
-              className="px-4 py-3 rounded-xl border border-red-900/50 text-red-500 hover:bg-red-900/20 transition-colors flex items-center gap-2 text-sm"
+              className="px-4 py-3 rounded-xl border border-red-200 text-red-600 hover:bg-red-50 transition-colors flex items-center gap-2 text-sm"
             >
               {deleting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
               Delete
@@ -188,6 +189,16 @@ export default function PetEditForm({ pet }: Props) {
           </div>
         </form>
       </div>
+      {confirmingDelete && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-base-50/40 p-4">
+          <div role="dialog" aria-modal="true" aria-labelledby="delete-pet-title" className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl">
+            <div className="flex items-start justify-between"><AlertTriangle className="h-6 w-6 text-red-600" /><button aria-label="Close confirmation" onClick={() => setConfirmingDelete(false)} className="text-base-500 hover:text-base-50"><X className="h-5 w-5" /></button></div>
+            <h2 id="delete-pet-title" className="mt-4 font-display text-xl font-bold text-base-50">Delete {pet.name}?</h2>
+            <p className="mt-2 text-sm text-base-400">This action permanently removes the listing and cannot be undone.</p>
+            <div className="mt-6 flex justify-end gap-3"><button onClick={() => setConfirmingDelete(false)} className="btn-secondary px-4 py-2 text-sm">Cancel</button><button onClick={handleDelete} disabled={deleting} className="btn-danger px-4 py-2 text-sm disabled:opacity-50">{deleting ? 'Deleting…' : 'Delete listing'}</button></div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

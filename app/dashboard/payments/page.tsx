@@ -148,7 +148,7 @@ export default function PaymentsPage() {
       )}
 
       {pageError && (
-        <div className="bg-red-900/30 border border-red-800 text-red-400 text-sm rounded-xl px-4 py-3">
+        <div className="bg-red-50 border border-red-200 text-red-700 text-sm rounded-xl px-4 py-3">
           {pageError}
         </div>
       )}
@@ -171,7 +171,7 @@ export default function PaymentsPage() {
             label: 'Transactions',
             value: payments.length,
             icon: CreditCard,
-            color: 'text-ember',
+            color: 'text-brand',
           },
         ].map((summary) => (
           <div key={summary.label} className="card p-5 flex items-center gap-4 hover:-translate-y-0.5 transition-transform">
@@ -193,14 +193,14 @@ export default function PaymentsPage() {
               <h2 className="font-display text-xl font-bold text-base-50">Record Payment</h2>
               <button
                 onClick={handleFormClose}
-                className="p-1.5 rounded-lg hover:bg-base-700 text-base-400"
+                className="p-1.5 rounded-lg hover:bg-base-800 text-base-400"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {formError && (
-              <div className="bg-red-900/30 border border-red-800 text-red-400 text-sm rounded-lg px-4 py-3 mb-4">
+              <div className="bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg px-4 py-3 mb-4">
                 {formError}
               </div>
             )}
@@ -326,7 +326,7 @@ export default function PaymentsPage() {
               </thead>
               <tbody className="divide-y divide-base-700">
                 {payments.map((payment) => (
-                  <tr key={payment.id} className="hover:bg-base-700/30 transition-colors">
+                  <tr key={payment.id} className="hover:bg-base-800 transition-colors">
                     <td className="px-5 py-4 text-base-400 text-sm">#{payment.id}</td>
                     <td className="px-5 py-4 text-base-300 text-sm">#{payment.petId}</td>
                     <td className="px-5 py-4 text-base-50 font-semibold text-sm">

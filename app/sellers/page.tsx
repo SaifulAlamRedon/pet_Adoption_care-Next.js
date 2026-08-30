@@ -29,7 +29,7 @@ export default async function SellersPage() {
       <nav className="sticky top-0 z-10 border-b border-base-800 bg-base-900/80 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <PawPrint className="text-ember w-5 h-5" />
+            <PawPrint className="text-brand w-5 h-5" />
             <span className="font-display font-bold text-lg text-base-50">PetSellers</span>
           </div>
           <div className="flex items-center gap-4">
@@ -62,14 +62,14 @@ export default async function SellersPage() {
               <Link
                 key={seller.id}
                 href={`/sellers/${seller.id}`}
-                className="card p-6 hover:border-ember/40 hover:shadow-glow transition-all duration-300 group block"
+                className="card p-6 hover:border-brand/40 hover:shadow-glow transition-all duration-300 group block"
                 style={{ animationDelay: `${i * 0.05}s` }}
               >
                 <div className="flex items-start justify-between mb-4">
-                  <div className="w-12 h-12 rounded-xl bg-ember/15 border border-ember/20 flex items-center justify-center text-ember font-display font-bold text-lg">
+                  <div className="w-12 h-12 rounded-xl bg-brand/10 border border-brand/20 flex items-center justify-center text-brand font-display font-bold text-lg">
                     {seller.name.charAt(0).toUpperCase()}
                   </div>
-                  <ArrowRight className="w-4 h-4 text-base-600 group-hover:text-ember transition-colors" />
+                  <ArrowRight className="w-4 h-4 text-base-600 group-hover:text-brand transition-colors" />
                 </div>
                 <h3 className="font-display font-semibold text-lg text-base-50 mb-3">{seller.name}</h3>
                 <div className="space-y-1.5">
